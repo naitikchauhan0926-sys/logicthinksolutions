@@ -11,7 +11,6 @@ import './homefeedback.css'
 
 export default function HomeFeedbackSection() {
 
-  /* ================= TESTIMONIAL DATA ================= */
   const testimonials = [
     {
       img: profile1,
@@ -36,7 +35,6 @@ export default function HomeFeedbackSection() {
     }
   ]
 
-  /* ================= STATS SCROLL (FOOLPROOF) ================= */
   const statsTriggerRef = useRef(null)
   const [startCount, setStartCount] = useState(false)
 
@@ -48,29 +46,19 @@ export default function HomeFeedbackSection() {
           observer.disconnect()
         }
       },
-      {
-        root: null,
-        threshold: 0,
-        // 👇 THIS IS THE KEY (page load pe trigger nahi hota)
-        rootMargin: '0px 0px -50% 0px'
-      }
+      { root: null, threshold: 0, rootMargin: '0px 0px -50% 0px' }
     )
 
-    if (statsTriggerRef.current) {
-      observer.observe(statsTriggerRef.current)
-    }
-
+    if (statsTriggerRef.current) observer.observe(statsTriggerRef.current)
     return () => observer.disconnect()
   }, [])
 
-  /* ================= TESTIMONIAL SLIDER ================= */
   const [activeIndex, setActiveIndex] = useState(0)
   const [sliding, setSliding] = useState(false)
 
   useEffect(() => {
     const interval = setInterval(() => {
       setSliding(true)
-
       setTimeout(() => {
         setActiveIndex(prev =>
           prev === testimonials.length - 1 ? 0 : prev + 1
@@ -83,7 +71,7 @@ export default function HomeFeedbackSection() {
   }, [])
 
   return (
-    <section className="relative -mt-32 z-20">
+    <section className="relative -mt-20 sm:-mt-32 z-20">
 
       {/* BACKGROUND */}
       <div
@@ -91,27 +79,26 @@ export default function HomeFeedbackSection() {
         style={{ backgroundImage: `url(${feedbackBg})` }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-8 py-28">
+      <div className="relative max-w-7xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
 
-        {/* ===== INVISIBLE SCROLL TRIGGER (DO NOT STYLE / REMOVE) ===== */}
         <div ref={statsTriggerRef} style={{ height: 1 }} />
 
-        {/* ================= STATS ================= */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center mb-28">
+        {/* STATS */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-6 text-center mb-16 sm:mb-28">
           <Stat number="220%" label="Average ROI Growth" start={startCount} />
           <Stat number="98%" label="Client Satisfaction" start={startCount} />
           <Stat number="15+" label="Industries Served" start={startCount} />
           <Stat number="170%" label="Traffic Growth" start={startCount} />
         </div>
 
-        {/* ================= MAIN GRID ================= */}
-        <div className="grid lg:grid-cols-[1.05fr_0.9fr_1.45fr] gap-8 items-center">
+        {/* MAIN GRID */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.9fr_1.45fr] gap-10 items-center">
 
           {/* LEFT */}
-          <div>
+          <div className="text-center lg:text-left">
             <p className="text-[#EAB308] font-semibold mb-4">— Client Feedback</p>
 
-            <h2 className="text-[42px] font-medium text-white leading-tight mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-[42px] font-medium text-white leading-tight mb-6">
               Trusted by{' '}
               <span className="bg-gradient-to-r from-[#F472B6] to-[#EAB308] bg-clip-text text-transparent">
                 Brands
@@ -120,16 +107,16 @@ export default function HomeFeedbackSection() {
               That Value Real Results
             </h2>
 
-            <p className="text-white/80 mb-10 max-w-md text-[15px]">
+            <p className="text-white/80 mb-8 sm:mb-10 max-w-md mx-auto lg:mx-0 text-sm sm:text-[15px]">
               Discover the genuine feedbacks shared by our valued clients,
               showcasing the results.
             </p>
 
-            <div className="bg-[#2C2F5A] rounded-2xl p-6 w-fit">
+            <div className="bg-[#2C2F5A] rounded-2xl p-5 sm:p-6 w-full sm:w-fit mx-auto lg:mx-0">
               <div className="text-[#EAB308] text-sm mb-2 tracking-widest">
                 ★★★★★
               </div>
-              <h4 className="text-4xl font-bold text-white">4.9</h4>
+              <h4 className="text-3xl sm:text-4xl font-bold text-white">4.9</h4>
               <p className="text-white/70 text-sm">
                 Average Client Rating
               </p>
@@ -142,11 +129,11 @@ export default function HomeFeedbackSection() {
               <img
                 src={feedbackImg}
                 alt=""
-                className="rounded-3xl h-[520px] w-[360px] object-cover"
+                className="rounded-3xl h-[420px] sm:h-[520px] w-[280px] sm:w-[360px] object-cover"
               />
 
-              <div className="absolute bottom-6 left-6">
-                <div className="circle-wrapper">
+              <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6">
+                <div className="circle-wrapper scale-75 sm:scale-100">
                   <svg viewBox="0 0 200 200" className="rotating-text">
                     <defs>
                       <path
@@ -172,26 +159,26 @@ export default function HomeFeedbackSection() {
             </div>
           </div>
 
-          {/* RIGHT TESTIMONIAL */}
+          {/* RIGHT */}
           <div className="space-y-4">
 
             <div className="testimonial-slider">
               <div className={`testimonial-card ${sliding ? 'slide-out' : 'active'}`}>
-                <span className="absolute top-6 right-6 text-[#EAB308] text-[72px]">“</span>
+                <span className="absolute top-6 right-6 text-[#EAB308] text-[50px] sm:text-[72px]">“</span>
 
                 <div className="flex items-center gap-4 mb-5">
                   <img
                     src={testimonials[activeIndex].img}
-                    className="w-14 h-14 rounded-full"
+                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-full"
                   />
                 </div>
 
-                <p className="testimonial-text">
+                <p className="testimonial-text text-sm sm:text-base">
                   {testimonials[activeIndex].text}
                 </p>
 
                 <div>
-                  <p className="text-white font-semibold text-lg">
+                  <p className="text-white font-semibold text-base sm:text-lg">
                     {testimonials[activeIndex].name}
                   </p>
                   <p className="text-[#EAB308] text-sm">
@@ -201,8 +188,7 @@ export default function HomeFeedbackSection() {
               </div>
             </div>
 
-            {/* SMALL CARDS */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <MiniCard img={profile2} name="John Hoe" role="C.E.O, Fin Corp Pvt. Ltd." />
               <MiniCard img={profile3} name="Nicholas Lee" role="Founder" />
             </div>
@@ -214,7 +200,7 @@ export default function HomeFeedbackSection() {
   )
 }
 
-/* ================= COMPONENTS ================= */
+/* COMPONENTS */
 
 function Stat({ number, label, start }) {
   const finalValue = parseInt(number)
@@ -240,20 +226,20 @@ function Stat({ number, label, start }) {
   }, [start])
 
   return (
-    <div className="-mt-12">
-      <h3 className="text-[65px] font-medium text-[#EAB308] leading-none mb-2">
+    <div className="mt-0 sm:-mt-12">
+      <h3 className="text-[40px] sm:text-[65px] font-medium text-[#EAB308] leading-none mb-2">
         {count}
         {number.includes('%') && '%'}
         {number.includes('+') && '+'}
       </h3>
-      <p className="text-white/90 tracking-wide">{label}</p>
+      <p className="text-white/90 tracking-wide text-sm sm:text-base">{label}</p>
     </div>
   )
 }
 
 function MiniCard({ img, name, role }) {
   return (
-    <div className="bg-[#2C2F5A] rounded-2xl p-6">
+    <div className="bg-[#2C2F5A] rounded-2xl p-5 sm:p-6">
       <p className="text-white/70 text-sm mb-4">
         Logicthink Solution’s managed IT services have been a game-changer for us...
       </p>

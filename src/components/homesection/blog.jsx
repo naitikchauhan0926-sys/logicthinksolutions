@@ -15,7 +15,7 @@ export default function InsightsSection() {
         if (entry.isIntersecting) {
           setVisible(true)
         } else {
-          setVisible(false) // 👈 reset when out of view
+          setVisible(false)
         }
       },
       {
@@ -31,17 +31,17 @@ export default function InsightsSection() {
   return (
     <section
       ref={sectionRef}
-      className={`relative py-28 bg-gradient-to-br from-[#261B48] to-[#10123C] text-white
+      className={`relative py-20 sm:py-28 bg-gradient-to-br from-[#261B48] to-[#10123C] text-white
       ${visible ? 'insights-visible' : ''}`}
     >
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
 
         {/* ================= TOP ROW ================= */}
-        <div className="grid lg:grid-cols-2 gap-1 items-stretch mb-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch mb-10">
 
-          <div className="insights-fade">
+          <div className="insights-fade text-center lg:text-left">
             <p className="text-[#EAB308] font-semibold mb-3">— Blogs</p>
-            <h2 className="text-4xl font-semibold leading-tight mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight mb-6">
               Insights That Drive <br />
               <span className="bg-gradient-to-r from-[#F472B6] to-[#EAB308] bg-clip-text text-transparent">
                 Smarter
@@ -50,7 +50,7 @@ export default function InsightsSection() {
             </h2>
           </div>
 
-          <div className="flex flex-col items-start text-white/80 mb-5 insights-fade">
+          <div className="flex flex-col items-center lg:items-start text-white/80 mb-5 insights-fade text-center lg:text-left">
             <p className="max-w-md text-sm leading-relaxed mb-6">
               Stay ahead in the fast-changing digital landscape with expert
               insights from Logicthink. Our blog covers proven strategies,
@@ -65,16 +65,16 @@ export default function InsightsSection() {
         </div>
 
         {/* ================= CONTENT GRID ================= */}
-        <div className="grid lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-start">
 
           {/* LEFT IMAGE */}
           <div className="relative rounded-xl overflow-hidden 
-            h-[540px] max-w-[520px] mb-5 insights-left">
+            h-[300px] sm:h-[540px] w-full max-w-full lg:max-w-[520px] mx-auto lg:mx-0 mb-6 insights-left">
             <img src={img1} alt="" className="w-full h-full object-cover" />
           </div>
 
           {/* RIGHT CARDS */}
-          <div className="flex flex-col justify-between h-full space-y-8">
+          <div className="flex flex-col justify-between h-full space-y-6 sm:space-y-8">
             <BlogCard img={img2} tag="Content Marketing" title="Content Strategies Built to Convert" />
             <BlogCard img={img3} tag="Paid Advertising" title="Smarter PPC Strategies for Scale" />
           </div>
@@ -90,11 +90,19 @@ export default function InsightsSection() {
 
 function BlogCard({ img, tag, title }) {
   return (
-    <div className="flex h-[270px] bg-[#2B2F55] rounded-2xl overflow-hidden border border-white/10 insights-right">
+    <div className="
+      flex flex-col sm:flex-row
+      h-auto sm:h-[270px]
+      bg-[#2B2F55] rounded-2xl overflow-hidden border border-white/10 insights-right
+    ">
 
-      <img src={img} alt="" className="w-[240px] h-full object-cover" />
+      <img
+        src={img}
+        alt=""
+        className="w-full sm:w-[240px] h-[200px] sm:h-full object-cover"
+      />
 
-      <div className="p-8 flex flex-col justify-center">
+      <div className="p-5 sm:p-8 flex flex-col justify-center">
         <p className="text-[#F472B6] text-sm mb-2">{tag}</p>
         <h4 className="font-semibold mb-4 leading-snug">{title}</h4>
         <span className="text-[#EAB308] text-sm cursor-pointer">Read More</span>

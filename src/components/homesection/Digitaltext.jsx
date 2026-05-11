@@ -6,21 +6,35 @@ export default function PerformanceStrip() {
   return (
     <div className="relative w-full -mt-4 z-20">
 
-      {/* FLOATING TEXT WITH BLUR LETTER ANIMATION */}
+      {/* STRIP (background first) */}
+      <div className="w-full py-10 sm:py-16 bg-[#10123C]" />
+
+      {/* TEXT */}
       <h2
         className="
-          absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2
+          absolute left-1/2 top-0 -translate-x-1/2
+          
+          sm:-translate-y-1/2   /* desktop same */
+          translate-y-[20px]   /* mobile stable */
+
           text-center font-bold uppercase tracking-widest
-          text-3xl sm:text-4xl md:text-5xl lg:text-7xl
+          
+          text-lg sm:text-4xl md:text-5xl lg:text-7xl
+          
           text-[#C7CBD6]
-          whitespace-nowrap
+
+          whitespace-normal sm:whitespace-nowrap
+          px-4 sm:px-0
+
+          w-full max-w-full   /* overflow fix */
+
           z-30
         "
         style={{
           WebkitMaskImage:
-            'linear-gradient(to bottom, black 55%, transparent 100%)',
+            'linear-gradient(to bottom, black 60%, transparent 100%)',
           maskImage:
-            'linear-gradient(to bottom, black 55%, transparent 100%)'
+            'linear-gradient(to bottom, black 60%, transparent 100%)'
         }}
       >
         {text.split('').map((char, index) => (
@@ -40,11 +54,6 @@ export default function PerformanceStrip() {
         ))}
       </h2>
 
-      {/* BLUE STRIP – UNCHANGED */}
-      <div
-        className="w-full py-16 md:py-15"
-        style={{ backgroundColor: '#10123C' }}
-      />
     </div>
   )
 }
